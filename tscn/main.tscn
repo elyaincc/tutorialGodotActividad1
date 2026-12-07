@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bb0x73pltys3r"]
+
+[ext_resource type="Script" uid="uid://blx7ouembd75v" path="res://script/main.gd" id="1_qtm2r"]
+[ext_resource type="PackedScene" uid="uid://crkqle1io0dtx" path="res://tscn/mob.tscn" id="2_8wxc5"]
+[ext_resource type="PackedScene" uid="uid://dlfuxjo7163an" path="res://tscn/player.tscn" id="3_8wxc5"]
+[ext_resource type="PackedScene" uid="uid://ceschcoh78tgb" path="res://tscn/hud.tscn" id="4_a7rub"]
+[ext_resource type="AudioStream" uid="uid://cf1c7neflqc4t" path="res://art/House In a Forest Loop.ogg" id="5_8kplt"]
+[ext_resource type="AudioStream" uid="uid://clh1o4q6af4e" path="res://art/gameover.wav" id="6_ao1ln"]
+
+[sub_resource type="Curve2D" id="Curve2D_a7rub"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -4, 1, 0, 0, 0, 0, 476, 5, 0, 0, 0, 0, 476, 716, 0, 0, 0, 0, -6, 713, 0, 0, 0, 0, -4, 1)
+}
+point_count = 5
+
+[node name="main" type="Node" unique_id=233462024]
+script = ExtResource("1_qtm2r")
+mob_scene = ExtResource("2_8wxc5")
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1673957212]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=500007033]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=975667064]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1312886989]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=1673881819]
+curve = SubResource("Curve2D_a7rub")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1272408769]
+position = Vector2(-4, 1)
+rotation = 0.00833314
+
+[node name="Player" parent="." unique_id=1236326495 instance=ExtResource("3_8wxc5")]
+position = Vector2(240, 383)
+
+[node name="HUD" parent="." unique_id=432646211 instance=ExtResource("4_a7rub")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=169101551]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2901961, 0.3647059, 0.47843137, 1)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=2092934903]
+stream = ExtResource("5_8kplt")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=846366169]
+stream = ExtResource("6_ao1ln")
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]

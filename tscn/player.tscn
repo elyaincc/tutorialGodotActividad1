@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dlfuxjo7163an"]
+
+[ext_resource type="Script" uid="uid://8j0m7a838wuu" path="res://script/player.gd" id="1_6sl1v"]
+[ext_resource type="Texture2D" uid="uid://c3vepy4odolb2" path="res://art/playerGrey_up1.png" id="2_hsluc"]
+[ext_resource type="Texture2D" uid="uid://dt1hp6ur5x6is" path="res://art/playerGrey_up2.png" id="3_1q7bi"]
+[ext_resource type="Texture2D" uid="uid://bri2h44n51u5x" path="res://art/playerGrey_walk1.png" id="4_ne3il"]
+[ext_resource type="Texture2D" uid="uid://cb6irmalkbmj6" path="res://art/playerGrey_walk2.png" id="5_kai0q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vle4j"]
+radius = 54.0
+height = 114.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w5wi"]
+atlas = ExtResource("2_hsluc")
+region = Rect2(0, 0, 108, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqwge"]
+atlas = ExtResource("3_1q7bi")
+region = Rect2(0, 0, 111, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_podh5"]
+atlas = ExtResource("4_ne3il")
+region = Rect2(0, 0, 108, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esquy"]
+atlas = ExtResource("5_kai0q")
+region = Rect2(0, 0, 107, 127)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwufn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w5wi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqwge")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_podh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esquy")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="Area2D" unique_id=1236326495]
+script = ExtResource("1_6sl1v")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1786836293]
+z_index = 2
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_vle4j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693176915]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_jwufn")
+animation = &"up"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
