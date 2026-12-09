@@ -69,8 +69,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vle4j"]
-radius = 31.0
-height = 62.0
+radius = 46.0
+height = 92.0
 
 [node name="mob" type="RigidBody2D" unique_id=991763792 groups=["mobs"]]
 collision_mask = 0
@@ -78,14 +78,16 @@ gravity_scale = 0.0
 script = ExtResource("1_1qmh0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1161412197]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_jwufn")
 animation = &"fly"
 frame_progress = 0.52963203
 speed_scale = 0.75
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=537242528]
-position = Vector2(-2, 2)
+position = Vector2(4, 0)
 rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
 shape = SubResource("CapsuleShape2D_vle4j")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=398199933]

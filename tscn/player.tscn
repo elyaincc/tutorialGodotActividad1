@@ -57,11 +57,13 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1786836293]
 z_index = 2
-position = Vector2(0, -12)
+position = Vector2(0, -7)
+scale = Vector2(0.5, 0.5)
 shape = SubResource("CapsuleShape2D_vle4j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693176915]
 z_index = 1
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_jwufn")
 animation = &"up"
 

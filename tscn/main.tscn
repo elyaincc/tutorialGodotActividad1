@@ -37,6 +37,7 @@ position = Vector2(-4, 1)
 rotation = 0.00833314
 
 [node name="Player" parent="." unique_id=1236326495 instance=ExtResource("3_8wxc5")]
+visible = false
 position = Vector2(240, 383)
 
 [node name="HUD" parent="." unique_id=432646211 instance=ExtResource("4_a7rub")]
